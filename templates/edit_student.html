@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Edit Placed Student{% endblock %}
+
+{% block content %}
+<h3>Edit Placed Student Information</h3>
+<hr>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label for="student_name" class="form-label">Student Name</label>
+        <input type="text" name="student_name" class="form-control" value="{{ student.student_name }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="{{ student.email }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input type="text" name="phone" class="form-control" value="{{ student.phone }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="level" class="form-label">Level</label>
+        <select name="level" class="form-select" required>
+            <option value="UG" {% if student.level == 'UG' %}selected{% endif %}>Under Graduation</option>
+            <option value="PG" {% if student.level == 'PG' %}selected{% endif %}>Post Graduation</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="branch" class="form-label">Branch</label>
+        <input type="text" name="branch" class="form-control" value="{{ student.branch }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="semester" class="form-label">Semester</label>
+        <input type="text" name="semester" class="form-control" value="{{ student.semester }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="skills" class="form-label">Skills</label>
+        <textarea name="skills" class="form-control">{{ student.skills }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="year" class="form-label">Year</label>
+        <input type="number" name="year" class="form-control" value="{{ student.year }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="company" class="form-label">Company</label>
+        <input type="text" name="company" class="form-control" value="{{ student.company }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="role" class="form-label">Role</label>
+        <input type="text" name="role" class="form-control" value="{{ student.role }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="package" class="form-label">Package</label>
+        <input type="text" name="package" class="form-control" value="{{ student.package }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Placed Student</button>
+    <a href="{{ url_for('placed_students') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

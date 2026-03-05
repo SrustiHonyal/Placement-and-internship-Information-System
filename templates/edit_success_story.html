@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+{% block title %}Edit Success Story{% endblock %}
+
+{% block content %}
+
+<style>
+  .edit-story-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #ea580c 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '✏️';
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    opacity: 0.2;
+  }
+
+  .page-header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: white;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+  }
+
+  .page-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Form Container */
+  .form-card {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #f59e0b);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Info Alert */
+  .alert-info {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 2px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 1rem 1rem 1rem 3.5rem;
+    margin-bottom: 2rem;
+    color: #075985;
+    font-size: 0.95rem;
+    position: relative;
+  }
+
+  .alert-info::before {
+    content: '👤';
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+  }
+
+  .alert-info strong {
+    color: #0c4a6e;
+  }
+
+  /* Form Groups */
+  .form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .form-control {
+    width: 100%;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #f59e0b;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  }
+
+  .form-control:hover {
+    border-color: #cbd5e1;
+    background: white;
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  /* Icon Styling */
+  .form-group::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 0.95rem;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    border-radius: 6px;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  .form-group::after {
+    position: absolute;
+    left: 1.1rem;
+    top: 1.1rem;
+    font-size: 1rem;
+    z-index: 2;
+  }
+
+  .form-group:nth-child(2)::after { content: '📝'; }
+  .form-group:nth-child(3)::after { content: '🏢'; }
+  .form-group:nth-child(4)::after { content: '💼'; }
+  .form-group:nth-child(5)::after { content: '🎓'; }
+  .form-group:nth-child(6)::after { content: '🛠️'; }
+  .form-group:nth-child(7)::after { content: '✍️'; top: 1.1rem; }
+  .form-group:nth-child(8)::after { content: '💡'; top: 1.1rem; }
+  .form-group:nth-child(9)::after { content: '📷'; }
+
+  /* File Input Special Styling */
+  input[type="file"].form-control {
+    padding: 0.75rem 1rem;
+  }
+
+  .form-group:has(input[type="file"])::after {
+    top: 0.95rem;
+  }
+
+  /* Section Dividers */
+  .section-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f59e0b, #ec4899, #8b5cf6, transparent);
+    margin: 2rem 0;
+    border-radius: 3px;
+    opacity: 0.3;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #78350f;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .section-title::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #f59e0b;
+    font-weight: bold;
+    font-size: 1.3rem;
+  }
+
+  /* Button Container */
+  .button-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  /* Submit Button */
+  .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    padding: 0.875rem 2.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    flex: 1;
+    position: relative;
+    color: white;
+  }
+
+  .btn-success::before {
+    content: '💾';
+    position: absolute;
+    left: 2rem;
+    font-size: 1.3rem;
+  }
+
+  .btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+  }
+
+  /* Cancel Button */
+  .btn-cancel {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    border: none;
+    padding: 0.875rem 2.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(107, 114, 128, 0.4);
+    flex: 1;
+    position: relative;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-cancel::before {
+    content: '⬅️';
+    position: absolute;
+    left: 2rem;
+    font-size: 1.3rem;
+  }
+
+  .btn-cancel:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(107, 114, 128, 0.5);
+    color: white;
+  }
+
+  /* Helper Text */
+  .helper-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+    font-style: italic;
+    padding-left: 3rem;
+  }
+
+  /* Current Photo Display */
+  .current-photo {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .current-photo img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+  }
+
+  .current-photo .photo-info {
+    flex: 1;
+  }
+
+  .current-photo .photo-info strong {
+    color: #374151;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .current-photo .photo-info small {
+    color: #64748b;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .form-card {
+      padding: 1.5rem;
+    }
+
+    .page-header {
+      padding: 1.5rem;
+    }
+
+    .page-header h3 {
+      font-size: 1.5rem;
+    }
+
+    .page-header::before {
+      font-size: 3rem;
+    }
+
+    .button-container {
+      flex-direction: column;
+    }
+  }
+
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .form-card {
+    animation: fadeIn 0.5s ease-out;
+  }
+</style>
+
+<div class="edit-story-container">
+
+  <div class="page-header">
+    <h3>✏️ Edit Your Success Story</h3>
+  </div>
+
+  <div class="form-card">
+
+    <!-- Logged-in Student Info (Read-only display) -->
+    <div class="alert alert-info">
+      Logged in as:
+      <strong>{{ session.student_name }}</strong>
+      ({{ session.student_email }})
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+
+      <div class="section-title">Story Details</div>
+
+      <!-- Success Story Title -->
+      <div class="form-group">
+        <input class="form-control"
+               name="title"
+               placeholder="Success Story Title (e.g., My Journey to TCS)"
+               value="{{ story.title }}"
+               required>
+        <div class="helper-text">Give your story an inspiring title</div>
+      </div>
+
+      <!-- Company -->
+      <div class="form-group">
+        <input class="form-control"
+               name="company"
+               placeholder="Company / Organization Name"
+               value="{{ story.company }}"
+               required>
+      </div>
+
+      <!-- Job Role -->
+      <div class="form-group">
+        <input class="form-control"
+               name="job_role"
+               placeholder="Job Role / Achievement"
+               value="{{ story.job_role }}"
+               required>
+      </div>
+
+      <!-- Batch -->
+      <div class="form-group">
+        <input class="form-control"
+               name="batch"
+               placeholder="Batch (e.g., 2023-25)"
+               value="{{ story.batch or '' }}">
+        <div class="helper-text">Optional: Your graduation batch</div>
+      </div>
+
+      <!-- Skills -->
+      <div class="form-group">
+        <input class="form-control"
+               name="skills"
+               placeholder="Skills (e.g., Python, SQL, Communication)"
+               value="{{ story.skills or '' }}">
+        <div class="helper-text">Optional: Key skills that helped you succeed</div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-title">Your Journey</div>
+
+      <!-- Story -->
+      <div class="form-group">
+        <textarea class="form-control"
+                  name="story"
+                  rows="5"
+                  placeholder="Write your success story (journey, preparation, challenges, achievements)..."
+                  required>{{ story.story }}</textarea>
+        <div class="helper-text">Share your complete journey and experiences</div>
+      </div>
+
+      <!-- Advice -->
+      <div class="form-group">
+        <textarea class="form-control"
+                  name="advice"
+                  rows="3"
+                  placeholder="Advice / Tips for Juniors"
+                  required>{{ story.advice }}</textarea>
+        <div class="helper-text">Inspire others with your valuable insights</div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-title">Photo</div>
+
+      <!-- Current Photo Display -->
+      {% if story.photo %}
+      <div class="current-photo">
+        <img src="{{ url_for('static', filename='uploads/' + story.photo) }}" alt="Current Photo">
+        <div class="photo-info">
+          <strong>Current Photo</strong>
+          <small>Upload a new photo to replace the current one</small>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Photo Upload -->
+      <div class="form-group">
+        <input class="form-control"
+               type="file"
+               name="photo"
+               accept="image/*">
+        <div class="helper-text">Optional: Upload a new photo or achievement certificate</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-container">
+        <button class="btn btn-success" type="submit">
+          Update My Story
+        </button>
+        <a href="{{ url_for('success_stories') }}" class="btn-cancel">
+          Cancel & Go Back
+        </a>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

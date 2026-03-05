@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% block title %}Placement & Internship System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <h1 class="display-4 fw-bold mb-4">
+            🎯 Your Career Starts Here
+          </h1>
+          <p class="lead mb-4">
+            Bridge the gap between talented students and leading companies. Manage placements, internships, and career development with our comprehensive information system.
+          </p>
+          <div class="hero-buttons d-flex gap-3 flex-wrap">
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5 py-3">
+              📝 Join as Student
+            </a>
+            {% endif %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-5 py-3">
+              🔑 Login to Portal
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="floating-cards">
+          <div class="floating-card-1">
+            <div class="card feature-card p-4">
+              <div class="text-center">
+                <div class="mb-3">
+                  <span style="font-size: 2rem;">👨‍🎓</span>
+                </div>
+                <h5 class="card-title">Student Portal</h5>
+                <p class="card-text">Build your profile and apply to opportunities</p>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card-2">
+            <div class="card feature-card p-4">
+              <div class="text-center">
+                <div class="mb-3">
+                  <span style="font-size: 2rem;">🏢</span>
+                </div>
+                <h5 class="card-title">Company Dashboard</h5>
+                <p class="card-text">Post jobs and find top talent</p>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card-3">
+            <div class="card feature-card p-4">
+              <div class="text-center">
+                <div class="mb-3">
+                  <span style="font-size: 2rem;">📊</span>
+                </div>
+                <h5 class="card-title">Placement Analytics</h5>
+                <p class="card-text">Track success rates and performance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Complete Placement Solution</h2>
+        <p class="lead text-muted">Everything you need to manage the entire placement lifecycle</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">📋</span>
+            </div>
+            <h4 class="card-title mb-3">Student Profiles</h4>
+            <p class="card-text">Comprehensive student database with academic records, skills, and career preferences for targeted placement matching.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">💼</span>
+            </div>
+            <h4 class="card-title mb-3">Job Postings</h4>
+            <p class="card-text">Companies can easily post internships and full-time opportunities with detailed job descriptions and requirements.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">📅</span>
+            </div>
+            <h4 class="card-title mb-3">Interview Scheduling</h4>
+            <p class="card-text">Automated interview coordination between students, companies, and placement officers with calendar integration.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">📈</span>
+            </div>
+            <h4 class="card-title mb-3">Placement Tracking</h4>
+            <p class="card-text">Monitor placement progress, success rates, and generate detailed reports for institutional planning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">🎓</span>
+            </div>
+            <h4 class="card-title mb-3">Internship Management</h4>
+            <p class="card-text">Track internship applications, assignments, evaluations, and convert successful interns to full-time employees.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card p-4 h-100">
+          <div class="text-center">
+            <div class="mb-4">
+              <span style="font-size: 3rem;">🏆</span>
+            </div>
+            <h4 class="card-title mb-3">Success Stories</h4>
+            <p class="card-text">Showcase placement achievements and build credibility with featured success stories and testimonials.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item">
+          <h3 class="text-primary fw-bold">750+</h3>
+          <p>Students Placed</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item">
+          <h3 class="text-success fw-bold">150+</h3>
+          <p>Partner Companies</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item">
+          <h3 class="text-warning fw-bold">92%</h3>
+          <p>Placement Rate</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="stat-item">
+          <h3 class="text-info fw-bold">₹8.5L</h3>
+          <p>Average Package</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="py-5" style="background: rgba(102, 126, 234, 0.05);">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+        <p class="lead text-muted">Simple 4-step process to connect talent with opportunities</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center">
+          <div class="mb-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem; font-weight: bold;">1</div>
+          </div>
+          <h4 class="mb-3">Register & Profile</h4>
+          <p>Students create detailed profiles with academic records and career goals</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center">
+          <div class="mb-4">
+            <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem; font-weight: bold;">2</div>
+          </div>
+          <h4 class="mb-3">Apply & Match</h4>
+          <p>Smart matching algorithm connects students with suitable opportunities</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center">
+          <div class="mb-4">
+            <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem; font-weight: bold;">3</div>
+          </div>
+          <h4 class="mb-3">Interview & Select</h4>
+          <p>Coordinated interview process with feedback and selection tracking</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center">
+          <div class="mb-4">
+            <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem; font-weight: bold;">4</div>
+          </div>
+          <h4 class="mb-3">Placement Success</h4>
+          <p>Track offers, onboarding, and celebrate placement achievements</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-3">Ready to Launch Your Career?</h2>
+    <p class="lead mb-4">Join our placement community and connect with top companies looking for talent like you.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5 py-3">
+        🎓 Register as Student
+      </a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5 py-3">
+        🏢 Company Login
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

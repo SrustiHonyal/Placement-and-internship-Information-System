@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Add Placed Student{% endblock %}
+
+{% block content %}
+
+{% block styles %}
+<style>
+/* 🔥 FORCE OVERRIDE */
+.add-internship-container {
+  max-width: 900px !important;
+  margin: 2rem auto !important;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4) !important;
+  color: white !important;
+  padding: 2rem !important;
+  border-radius: 16px !important;
+  margin-bottom: 2rem !important;
+}
+
+.form-card {
+  background: white !important;
+  border-radius: 16px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.form-control {
+  background: #f8fafc !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+</style>
+
+{% endblock %}
+
+
+<div class="add-internship-container">
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="page-header">
+    <h3>Add Placed Student</h3>
+    <p>Fill in the details to add a newly placed student</p>
+  </div>
+
+
+  <div class="form-card">
+    <form method="POST">
+
+      <!-- Student Info -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student Name <span class="required-mark">*</span></label>
+          <input type="text" name="student_name" class="form-control"
+                 placeholder="Enter student's full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Placement Year <span class="required-mark">*</span></label>
+          <input type="number" name="year" class="form-control"
+                 placeholder="e.g., 2024" required>
+          <div class="field-hint">Year of placement</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Company Details -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company Name <span class="required-mark">*</span></label>
+          <input type="text" name="company" class="form-control"
+                 placeholder="e.g., Infosys, TCS, Google" required>
+        </div>
+
+        <div class="form-group">
+          <label>Job Role <span class="required-mark">*</span></label>
+          <input type="text" name="role" class="form-control"
+                 placeholder="e.g., Software Engineer" required>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Package & Image -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Package (LPA)</label>
+          <input type="text" name="package" class="form-control"
+                 placeholder="e.g., 6.5 LPA">
+          <div class="field-hint">Annual package (optional)</div>
+        </div>
+
+        <div class="form-group">
+          <label>Student Image URL</label>
+          <input type="url" name="image" class="form-control"
+                 placeholder="https://example.com/photo.jpg">
+          <div class="field-hint">Optional profile image URL</div>
+        </div>
+      </div>
+
+      <div class="submit-section">
+        <button type="submit" class="btn btn-primary">
+          Add Placed Student
+        </button>  
+      </div>
+
+
+
+
+    </form>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,459 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Animated Background */
+  .login-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    top: -150px;
+    left: -150px;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 7s;
+  }
+
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    top: 50%;
+    left: 50%;
+    animation-delay: 14s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-30px, 30px) scale(0.9);
+    }
+  }
+
+  .floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .float-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    animation: floatIcon 15s ease-in-out infinite;
+  }
+
+  .icon-1 { top: 15%; left: 10%; animation-delay: 0s; }
+  .icon-2 { top: 25%; right: 15%; animation-delay: 3s; }
+  .icon-3 { bottom: 25%; left: 15%; animation-delay: 6s; }
+  .icon-4 { top: 55%; right: 20%; animation-delay: 9s; }
+  .icon-5 { bottom: 20%; right: 12%; animation-delay: 12s; }
+
+  @keyframes floatIcon {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-25px) rotate(180deg);
+    }
+  }
+
+  /* Login Container */
+  .login-wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  /* Login Card */
+  .login-card {
+    max-width: 440px;
+    width: 100%;
+    border-radius: 20px;
+    border: none;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .card-body {
+    padding: 1.75rem 2rem !important;
+  }
+
+  /* Header Section */
+  .login-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .login-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .login-header h2 {
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.25rem;
+    font-size: 1.65rem;
+  }
+
+  .login-header p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  /* Flash Messages */
+  .alert {
+    border-radius: 12px;
+    border: none;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+  }
+
+  .alert-success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border-left: 4px solid #10b981;
+  }
+
+  /* Form Elements */
+  .form-group {
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    display: block;
+    padding-left: 0.25rem;
+  }
+
+  .form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  }
+
+  .form-control:hover {
+    border-color: #cbd5e1;
+    background: white;
+  }
+
+  /* Input Icons */
+  .input-icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 2.35rem;
+    font-size: 1rem;
+    color: #94a3b8;
+    transition: color 0.3s ease;
+  }
+
+  .form-control:focus ~ .input-icon,
+  .form-group:has(.form-control:focus) .input-icon {
+    color: #667eea;
+  }
+
+  /* Select Dropdown */
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2394a3b8' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 3rem;
+    cursor: pointer;
+  }
+
+  /* Submit Button */
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    width: 100%;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Register Link */
+  .register-link {
+    text-align: center;
+    padding: 0.875rem;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: 12px;
+    margin-top: 0.75rem;
+  }
+
+  .register-link span {
+    color: #64748b;
+    font-size: 0.875rem;
+  }
+
+  .register-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .register-link a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+  }
+
+  /* Divider */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* Security Badge */
+  .security-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: #64748b;
+    font-size: 0.8rem;
+  }
+
+  .security-badge i {
+    color: #10b981;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 576px) {
+    .card-body {
+      padding: 1.5rem 1.25rem !important;
+    }
+
+    .login-icon {
+      width: 55px;
+      height: 55px;
+      font-size: 1.75rem;
+    }
+
+    .login-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .form-control {
+      padding: 0.7rem 1rem 0.7rem 2.5rem;
+    }
+
+    .input-icon {
+      top: 2.25rem;
+      left: 0.75rem;
+    }
+  }
+
+  
+</style>
+
+<!-- Animated Background -->
+<div class="login-background">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="floating-icons">
+    <div class="float-icon icon-1">🎓</div>
+    <div class="float-icon icon-2">📚</div>
+    <div class="float-icon icon-3">💼</div>
+    <div class="float-icon icon-4">🚀</div>
+    <div class="float-icon icon-5">⭐</div>
+  </div>
+</div>
+
+<div class="login-wrapper">
+  <div class="card login-card shadow-lg">
+    <div class="card-body">
+
+      <!-- 🔴 FLASH ALERT MESSAGE -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="login-header">
+        <div class="login-icon">🔐</div>
+        <h2>Welcome Back</h2>
+        <p>Login to your account</p>
+        <div class="register-link">
+          <span>Don't have an account?</span>
+          <a href="{{ url_for('register') }}">Register here</a>
+        </div>
+      </div>
+
+      <form method="post">
+        <div class="form-group">
+          <label class="form-label">Email or Name</label>
+          <input class="form-control"
+                 name="email_or_name"
+                 placeholder="Enter your email or name"
+                 required>
+          <i class="fas fa-user input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control"
+                 type="password"
+                 name="password"
+                 placeholder="Enter your password"
+                 required>
+          <i class="fas fa-lock input-icon"></i>
+        </div>
+
+ <div class="form-group">
+  <label class="form-label">User Type</label>
+  <select class="form-control" name="role" required>
+    <option value="" disabled selected>Select User Type</option>
+    <option value="student">Student</option>
+    <option value="parent">Parent</option>
+    <option value="faculty">Faculty</option>
+    <option value="placement">Placement Coordinator</option>
+    <option value="admin">Admin</option>
+  </select>
+  <i class="fas fa-user-tag input-icon"></i>
+</div>
+
+
+        <button class="btn btn-primary" type="submit">
+          Login
+        </button>
+
+
+
+        <div class="security-badge">
+          <i class="fas fa-shield-alt"></i>
+          <span>Secure & Encrypted Connection</span>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+{% endblock %}

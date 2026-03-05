@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Dashboard CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+  <!-- ✅ PAGE-SPECIFIC STYLES (CRITICAL FIX) -->
+  {% block styles %}{% endblock %}
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: #ffffff;
+      padding: 15px 50px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0d3c82;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand i {
+      color: #3b82f6;
+      font-size: 24px;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link:hover {
+      background: #eff6ff;
+      color: #0d3c82;
+    }
+
+    .navbar-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #374151;
+      padding: 8px 16px;
+      background: #f3f4f6;
+      border-radius: 10px;
+      font-size: 14px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn {
+      padding: 8px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logout-btn {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .login-btn {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+
+    .register-btn {
+      background: #8b5cf6;
+      color: #ffffff;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .page-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 70px);
+      width: 100%;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 992px) {
+      .main-content {
+        padding: 30px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="{% if session.get('user_id') or session.get('student_id') %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>Placement & Internship Information System</span>
+    </a>
+
+    <div class="navbar-right">
+      <a href="{{ url_for('dashboard') }}" class="nav-link">
+        <i class="fa-solid fa-house"></i> <span>Home</span>
+      </a>
+      <a href="{% if session.get('student_id') %}{{ url_for('upcoming_placements') }}{% else %}#{% endif %}" class="nav-link" {% if not session.get('student_id') %}onclick="alert('Please login to access'); return false;"{% endif %}>
+        <i class="fa-solid fa-calendar-check"></i> <span>Placements</span>
+      </a>
+      <a href="{% if session.get('student_id') %}{{ url_for('internships') }}{% else %}#{% endif %}" class="nav-link" {% if not session.get('student_id') %}onclick="alert('Please login to access'); return false;"{% endif %}>
+        <i class="fa-solid fa-briefcase"></i> <span>Internships</span>
+      </a>
+      <a href="{% if session.get('student_id') %}{{ url_for('placed_students') }}{% else %}#{% endif %}" class="nav-link" {% if not session.get('student_id') %}onclick="alert('Please login to access'); return false;"{% endif %}>
+        <i class="fa-solid fa-user-check"></i> <span>Placed Students</span>
+      </a>
+      <a href="{% if session.get('student_id') %}{{ url_for('qr_module') }}{% else %}#{% endif %}" class="nav-link" {% if not session.get('student_id') %}onclick="alert('Please login to access'); return false;"{% endif %}>
+        <i class="fa-solid fa-qrcode"></i> <span>QR Entry</span>
+      </a>
+      <a href="{% if session.get('student_id') %}{{ url_for('success_stories') }}{% else %}#{% endif %}" class="nav-link" {% if not session.get('student_id') %}onclick="alert('Please login to access'); return false;"{% endif %}>
+        <i class="fa-solid fa-star"></i> <span>Success Stories</span>
+      </a>
+
+      {% if session.get('student_id') %}
+        <span class="navbar-user">
+          <i class="fa-solid fa-user-circle"></i>
+          {{ session.get('student_name') }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="btn logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- ===== PAGE CONTENT ===== -->
+  <div class="page-wrapper">
+    <div class="main-content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

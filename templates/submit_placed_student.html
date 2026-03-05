@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Submit Placed Student Details{% endblock %}
+
+{% block content %}
+
+<!-- ✅ FLASH MESSAGE DISPLAY -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<h3>Submit Your Placement Details</h3>
+<p class="text-muted">Please fill in your placement information. Your details will be reviewed by the admin before being published.</p>
+<hr>
+
+<form method="POST">
+
+    <label>Full Name</label>
+    <input type="text" name="student_name" class="form-control" required>
+
+    <label>Email</label>
+    <input type="email" name="email" class="form-control" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone" class="form-control" required>
+
+    <label>Level</label>
+    <select name="level" id="level_select" class="form-control" required onchange="updateBranchOptions()">
+        <option value="" disabled selected>-- Select Level --</option>
+        <option value="UG">UG</option>
+        <option value="PG">PG</option>
+    </select>
+
+    <label>Branch</label>
+    <select name="branch" id="branch_select" class="form-control" required onchange="toggleOtherBranch(this)">
+        <option value="" disabled selected>-- Select Branch --</option>
+    </select>
+
+    <div id="other_branch_div" style="display: none;">
+        <label>Specify Other Branch</label>
+        <input type="text" name="other_branch" class="form-control">
+    </div>
+
+    <label>Semester</label>
+    <input type="text" name="semester" class="form-control" required>
+
+    <label>Skills</label>
+    <textarea name="skills" class="form-control"></textarea>
+
+    <label>Placement Year</label>
+    <input type="number" name="year" class="form-control" required>
+
+    <label>Company Name</label>
+    <input type="text" name="company_name" class="form-control" required>
+
+    <label>Role</label>
+    <input type="text" name="role" class="form-control" required>
+
+    <label>Package (LPA)</label>
+    <input type="text" name="package" class="form-control" required>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Submit Details
+    </button>
+
+</form>
+
+<script>
+/* ===== UPDATE BRANCH OPTIONS ===== */
+function updateBranchOptions() {
+    const level = document.getElementById("level_select").value;
+    const branchSelect = document.getElementById("branch_select");
+    branchSelect.innerHTML = '<option value="" disabled selected>-- Select Branch --</option>';
+
+    if (level === "UG") {
+        branchSelect.innerHTML += `
+            <option value="Civil">Civil</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Electronics & Communication">Electronics & Communication</option>
+            <option value="Electrical">Electrical</option>
+            <option value="AIML">AIML</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Science">Information Science</option>
+            <option value="Others">Others</option>
+        `;
+    } else if (level === "PG") {
+        branchSelect.innerHTML += `
+            <option value="MCA">MCA</option>
+            <option value="MBA">MBA</option>
+            <option value="MTech">MTech</option>
+            <option value="Others">Others</option>
+        `;
+    }
+}
+
+/* ===== OTHER BRANCH TOGGLE ===== */
+function toggleOtherBranch(select) {
+    const otherDiv = document.getElementById('other_branch_div');
+    if (select.value === 'Others') {
+        otherDiv.style.display = 'block';
+    } else {
+        otherDiv.style.display = 'none';
+    }
+}
+</script>
+
+{% endblock %}

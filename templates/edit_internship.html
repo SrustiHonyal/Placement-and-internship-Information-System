@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Edit Internship{% endblock %}
+
+{% block content %}
+<h3>Edit Internship Opportunity</h3>
+<hr>
+
+<script>
+function validateStipend(input) {
+    if (input.value < 0) {
+        alert("Only positive values are allowed for stipend.");
+        input.value = "";
+    }
+}
+</script>
+
+<form method="POST">
+    <label>Title</label>
+    <input type="text" name="title" class="form-control" value="{{ internship.title }}" required>
+
+    <label>Company</label>
+    <input type="text" name="company" class="form-control" value="{{ internship.company }}" required>
+
+    <label>Description</label>
+    <textarea name="description" class="form-control" rows="4" required>{{ internship.description }}</textarea>
+
+    <label>Stipend</label>
+    <input type="number" name="stipend" class="form-control" min="0" value="{{ internship.stipend }}" required oninput="validateStipend(this)">
+
+    <label>Location</label>
+    <input type="text" name="location" class="form-control" value="{{ internship.location }}" required>
+
+    <label>Apply Link</label>
+    <input type="url" name="apply_link" class="form-control" value="{{ internship.apply_link }}" required>
+
+    <label>Deadline</label>
+    <input type="date" name="deadline" class="form-control" value="{{ internship.deadline }}" required>
+
+    <label>Role</label>
+    <input type="text" name="role" class="form-control" value="{{ internship.role }}" required>
+
+    <label>Eligibility</label>
+    <textarea name="eligibility" class="form-control" rows="3" required>{{ internship.eligibility }}</textarea>
+
+    <label>Duration</label>
+    <input type="text" name="duration" class="form-control" value="{{ internship.duration }}" required>
+
+    <button type="submit" class="btn btn-primary mt-3">Update Internship</button>
+    <a href="{{ url_for('internships') }}" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+
+{% endblock %}

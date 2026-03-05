@@ -1,0 +1,244 @@
+CREATE DATABASE flask_dashboard
+
+use flask_dashboard;
+
+
+CREATE TABLE students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE students
+ADD COLUMN first_name VARCHAR(100),
+ADD COLUMN middle_name VARCHAR(100),
+ADD COLUMN last_name VARCHAR(100),
+ADD COLUMN phone VARCHAR(15),
+ADD COLUMN state VARCHAR(50),
+ADD COLUMN city VARCHAR(50),
+ADD COLUMN address VARCHAR(255),
+ADD COLUMN zip_code VARCHAR(10),
+ADD COLUMN level VARCHAR(20),
+ADD COLUMN branch VARCHAR(50),
+ADD COLUMN usn VARCHAR(50),
+ADD COLUMN semester INT,
+ADD COLUMN department VARCHAR(50),
+ADD COLUMN child_name VARCHAR(100),
+ADD COLUMN gender VARCHAR(10);
+
+
+ALTER TABLE students MODIFY usn VARCHAR(50) UNIQUE;
+
+
+
+SET SQL_SAFE_UPDATES = 0;
+
+DELETE FROM students
+WHERE role <> 'admin';
+
+SET SQL_SAFE_UPDATES = 1;
+
+
+
+
+select * from students;
+
+SELECT email, password FROM students;
+
+
+SELECT id
+FROM students
+WHERE password LIKE 'scrypt:%'
+   OR password LIKE '$scrypt$%';
+   
+DELETE FROM students
+WHERE id IN (1, 101, 102,103,104,105);
+
+
+
+UPDATE students
+SET password = 'admin123'
+WHERE email = 'admin@gmail.com';
+
+
+SET SQL_SAFE_UPDATES = 0;
+
+DELETE FROM users;
+
+SET SQL_SAFE_UPDATES = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+UPDATE students SET role='admin' WHERE email='admin@gmail.com';
+
+
+
+
+CREATE TABLE placements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    company VARCHAR(255) NOT NULL,
+    role VARCHAR(255) NOT NULL,
+    package VARCHAR(50),
+    location VARCHAR(255),
+    date DATE,
+    description TEXT
+);
+
+
+ALTER TABLE placements ADD eligibility VARCHAR(255);
+
+
+DESCRIBE placements;
+
+SELECT * FROM placements;
+
+
+
+
+
+
+DESC placements;
+
+
+CREATE TABLE internships (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    company VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    stipend VARCHAR(100),
+    location VARCHAR(255),
+    apply_link VARCHAR(500),
+    deadline DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from users;
+
+ALTER TABLE internships 
+ADD COLUMN role VARCHAR(255),
+ADD COLUMN eligibility VARCHAR(255),
+ADD COLUMN duration INT;
+
+
+select * from internships;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE placed_students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(255) NOT NULL,
+    company VARCHAR(255) NOT NULL,
+    role VARCHAR(255) NOT NULL,
+    package VARCHAR(100),
+    year INT NOT NULL,
+    image VARCHAR(500),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+select * from placed_students;
+
+
+
+
+ALTER TABLE placed_students
+MODIFY skills VARCHAR(500);
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE placed_students
+ADD COLUMN skills VARCHAR(20);
+
+
+SHOW TABLES;
+
+
+SET GLOBAL net_read_timeout = 600;
+SET GLOBAL net_write_timeout = 600;
+SET GLOBAL wait_timeout = 600;
+SET GLOBAL interactive_timeout = 600;
+
+
+
+CREATE TABLE success_stories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    role_type VARCHAR(50) NOT NULL,
+    company VARCHAR(100) NOT NULL,
+    job_role VARCHAR(100) NOT NULL,
+    batch VARCHAR(20),
+    story TEXT NOT NULL,
+    photo VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE success_stories
+ADD COLUMN title VARCHAR(255) NOT NULL AFTER role_type,
+ADD COLUMN skills VARCHAR(255) AFTER batch,
+ADD COLUMN advice TEXT NOT NULL AFTER story;
+
+
+SELECT id, name, title, company FROM success_stories;
+
+
+select * from success_stories;
+
+
+
+
+DELETE FROM success_stories
+WHERE id = 6;
+
+
+
+
+
+
+
+
+
+
+

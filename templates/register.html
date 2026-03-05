@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1470&q=80')
+      no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .container-box {
+    max-width: 950px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  }
+  h3 { text-align:center; font-weight:700; }
+  .section-title {
+    background:#eaf2ff;
+    padding:8px 12px;
+    font-weight:700;
+    margin:25px 0 15px;
+    border-radius:6px;
+  }
+  .grid-2 {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+  }
+  @media (max-width:768px) {
+    .grid-2 { grid-template-columns:1fr; }
+  }
+  label { font-weight:600; }
+  input, select {
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1.5px solid #cbd5e1;
+  }
+  .btn-submit {
+    width:100%;
+    padding:12px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    border:none;
+    border-radius:10px;
+    color:#fff;
+    font-weight:600;
+    margin-top:25px;
+    cursor:pointer;
+  }
+  .hidden { display:none; }
+
+  /* Flash message styles */
+  .alert {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .alert.success { background-color: #d4edda; color: #155724; }
+  .alert.danger  { background-color: #f8d7da; color: #721c24; }
+</style>
+
+<div class="container-box">
+<h3>Registration</h3>
+
+<!-- ================= FLASH MESSAGES ================= -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div>
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST" onsubmit="return passwordCheckSubmit()">
+
+<label>User Type</label>
+<select name="role" onchange="toggleRole(this.value)" required>
+  <option value="">-- Select --</option>
+  <option value="student">Student</option>
+  <option value="parent">Parent</option>
+  <option value="faculty">Faculty</option>
+  <option value="placement">Placement Coordinator</option>
+</select>
+
+<!-- PERSONAL INFO -->
+<div id="personalInfo" class="hidden">
+  <div class="section-title">Personal Information</div>
+  <div class="grid-2">
+    <div><label>First Name</label><input name="first_name"></div>
+    <div><label>Middle Name</label><input name="middle_name"></div>
+    <div><label>Last Name</label><input name="last_name"></div>
+    <div><label>Email</label><input type="email" name="email"></div>
+  </div>
+</div>
+
+<!-- PARENT INFO -->
+<div id="parentInfo" class="hidden">
+  <div class="section-title">Parent Information</div>
+  <div class="grid-2">
+    <div><label>Parent Name</label><input name="parent_name"></div>
+    <div><label>Son / Daughter Name</label><input name="child_name"></div>
+    <div><label>Email</label><input type="email" name="parent_email"></div>
+  </div>
+</div>
+
+<!-- CONTACT INFO -->
+<div id="contactInfo" class="hidden">
+  <div class="section-title">Contact Information</div>
+  <div class="grid-2">
+    <div><label>Phone</label><input name="phone"></div>
+    <div><label>State</label><select name="state" id="stateSelect"></select></div>
+    <div><label>City</label><input name="city"></div>
+    <div><label>Address</label><input name="address"></div>
+    <div><label>Zip</label><input name="zip_code"></div>
+  </div>
+</div>
+
+<!-- STUDENT ACADEMIC -->
+<div id="studentAcademic" class="hidden">
+  <div class="section-title">Academic Information</div>
+  <div class="grid-2">
+    <div>
+      <label>Level</label>
+      <select name="level" onchange="updateBranch(this.value)">
+        <option value="">Select</option>
+        <option>UG</option>
+        <option>PG</option>
+      </select>
+    </div>
+    <div><label>Branch</label><select name="branch" id="branchSelect"></select></div>
+    <div><label>USN</label><input name="usn"></div>
+    <div><label>Semester</label><input name="semester"></div>
+  </div>
+</div>
+
+<!-- FACULTY DEPARTMENT -->
+<div id="facultyDept" class="hidden">
+  <div class="section-title">Department</div>
+  <select name="department">
+    <option value="">Select</option>
+    <option>Civil</option>
+    <option>Electronics & Communication</option>
+    <option>Computer Science</option>
+    <option>Information Science</option>
+    <option>AIML</option>
+    <option>MCA</option>
+    <option>MBA</option>
+    <option>MTECH</option>
+    <option>Mechanical</option>
+  </select>
+</div>
+
+<!-- PASSWORD -->
+<div class="section-title">Login Credentials</div>
+<div class="grid-2">
+  <div><label>Password</label><input type="password" id="password" name="password" required></div>
+  <div><label>Confirm Password</label><input type="password" id="confirm_password" name="confirm_password" required></div>
+</div>
+
+<button class="btn-submit">Register</button>
+</form>
+</div>
+
+<script>
+function toggleRole(role) {
+  ["personalInfo","parentInfo","contactInfo","studentAcademic","facultyDept"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  if(role === "student"){
+    personalInfo.classList.remove("hidden");
+    contactInfo.classList.remove("hidden");
+    studentAcademic.classList.remove("hidden");
+    loadStates();
+  }
+
+  if(role === "faculty"){
+    personalInfo.classList.remove("hidden");
+    contactInfo.classList.remove("hidden");
+    facultyDept.classList.remove("hidden");
+    loadStates();
+  }
+
+  if(role === "placement"){
+    personalInfo.classList.remove("hidden");
+    contactInfo.classList.remove("hidden");
+    loadStates();
+  }
+
+  if(role === "parent"){
+    parentInfo.classList.remove("hidden");
+    contactInfo.classList.remove("hidden");
+    loadStates();
+  }
+}
+
+function loadStates(){
+  const s = document.getElementById("stateSelect");
+  s.innerHTML = "";
+  ["Karnataka","Maharashtra","Tamil Nadu"]
+    .forEach(x => s.innerHTML += `<option>${x}</option>`);
+}
+
+function updateBranch(level){
+  const b = document.getElementById("branchSelect");
+  b.innerHTML = "";
+  (level === "UG" ? ["Civil","Mechanical","Electronics & Communication","Computer Science",
+      "Information Science","AIML"] : ["MCA","MBA","MTECH"])
+    .forEach(x => b.innerHTML += `<option>${x}</option>`);
+}
+
+function passwordCheckSubmit(){
+  if(password.value !== confirm_password.value){
+    alert("Password mismatch");
+    return false;
+  }
+  return true;
+}
+</script>
+
+{% endblock %}

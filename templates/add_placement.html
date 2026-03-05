@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Placement Drive</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .form-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            background: white;
+            border-radius: 16px 16px 0 0;
+            padding: 2rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header::before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .form-header h2 {
+            color: #1e293b;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 0 0 16px 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .required-indicator {
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: white;
+            outline: none;
+        }
+
+        .form-control:hover, .form-select:hover {
+            border-color: #cbd5e1;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+            margin: 2rem 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .info-banner p {
+            color: #1e40af;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-header {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-wrapper {
+            animation: slideInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="form-wrapper">
+
+        <!-- Form Header -->
+        <div class="form-header">
+            <h2>Add New Placement Drive</h2>
+            <p>Fill in the details to create a new campus placement opportunity</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+
+            <div class="info-banner">
+                <p><strong>Important:</strong> All fields are mandatory. Please ensure accurate information for students.</p>
+            </div>
+
+            <form action="{{ url_for('add_placement') }}" method="POST">
+
+                <!-- Company Information -->
+                <div class="form-row">
+                    <!-- Company Name -->
+                    <div class="form-section">
+                        <label class="form-label">
+                            Company Name
+                            <span class="required-indicator">*</span>
+                        </label>
+                        <input type="text" 
+                               name="company" 
+                               class="form-control" 
+                               placeholder="e.g., Google, Microsoft, Amazon"
+                               required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-section">
+                        <label class="form-label">
+                            Location
+                            <span class="required-indicator">*</span>
+                        </label>
+                        <input type="text" 
+                               name="location" 
+                               class="form-control" 
+                               placeholder="e.g., Bangalore, Hyderabad, Remote"
+                               required>
+                        <div class="input-hint">Specify the job location or multiple cities</div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Position Details -->
+                <div class="form-row">
+                    <!-- Role -->
+                    <div class="form-section">
+                        <label class="form-label">
+                            Role
+                            <span class="required-indicator">*</span>
+                        </label>
+                        <input type="text" 
+                               name="role" 
+                               class="form-control" 
+                               placeholder="e.g., Software Engineer, Data Analyst"
+                               required>
+                    </div>
+
+                    <!-- Package -->
+                    <div class="form-section">
+                        <label class="form-label">
+                            Package
+                            <span class="required-indicator">*</span>
+                        </label>
+                        <input type="text" 
+                               name="package" 
+                               class="form-control" 
+                               placeholder="e.g., 12 LPA, 8-10 LPA"
+                               required>
+                        <div class="input-hint">Annual salary package (CTC)</div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Schedule & Details -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Drive Date
+                        <span class="required-indicator">*</span>
+                    </label>
+                    <input type="date" 
+                           name="date" 
+                           class="form-control" 
+                           required 
+                           min="{{ today }}">
+                    <div class="input-hint">Select the placement drive date</div>
+                </div>
+
+                <!-- Eligibility -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Eligibility
+                        <span class="required-indicator">*</span>
+                    </label>
+                    <textarea name="eligibility"
+                              class="form-control"
+                              rows="3"
+                              placeholder="e.g., B.Tech/M.Tech in CSE/IT/ECE, Minimum 60% throughout, No active backlogs"
+                              required></textarea>
+                    <div class="input-hint">Specify academic requirements, CGPA, branch, etc.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-section">
+                    <label class="form-label">
+                        Description
+                        <span class="required-indicator">*</span>
+                    </label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Provide details about the role, selection process, or any special requirements..."
+                              required></textarea>
+                    <div class="input-hint">Include process details and additional requirements</div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">
+                        Submit Drive
+                    </button>
+                    <a href="{{ url_for('upcoming_placements') }}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
